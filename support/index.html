@@ -8,8 +8,13 @@
   <link rel="canonical" href="https://harmony-ng.dev/support/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harmony-ng.dev/support/">
+  <meta property="og:title" content="Support &amp; Troubleshooting · Harmony-NG">
+  <meta property="og:description" content="Official Harmony-NG support, installation guides, FAQ, and issue trackers for Hub firmware, remotes, installers, plugins, Android, Apple, and Home Assistant.">
+  <meta property="og:image" content="https://harmony-ng.dev/assets/og-image.png">
   <meta name="description" content="Official Harmony-NG support, installation guides, FAQ, and issue trackers for Hub firmware, remotes, installers, plugins, Android, Apple, and Home Assistant.">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="icon" href="../assets/icon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -17,8 +22,7 @@
   <div class="wrap bar">
     <div class="brand-group">
       <a class="brand" href="../">
-        <img src="../assets/icon.svg" alt="" width="28" height="28">
-        Harmony-NG
+        <img class="brand-logo" src="../assets/logo.png" alt="Harmony-NG" height="28">
       </a>
       <span class="edition">Support</span>
     </div>
@@ -60,11 +64,11 @@
     <div class="prose" style="max-width:none;">
       <details class="faq" open>
         <summary>Does Harmony-NG keep my existing devices, activities, and learned IR commands?</summary>
-        <p>Yes. The official installer backs up your Hub configuration first and transfers your devices, activities, and manually learned IR commands when installing Harmony-NG.</p>
+        <p>Mostly. A first install over USB backs up your stock Hub configuration first and transfers your devices, activities, and most manually learned IR commands. However, Bluetooth devices must be paired again, and long presses, some inputs, and some commands are not imported. See the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md#stock-configuration-import">stock configuration import notes</a> in the Hub first-install guide.</p>
       </details>
       <details class="faq">
-        <summary>Should I flash my Hub over USB or Wi-Fi?</summary>
-        <p>USB data cable is recommended whenever possible because it avoids Wi-Fi dropouts during the install. See the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">Hub first-install guide</a> for details.</p>
+        <summary>Should I install over USB or over the network?</summary>
+        <p>A first install on a stock Hub goes over USB. Network (LAN) rooting requires a factory reset and removes the existing setup, so it is only for Harmony Pro 2400 or a Standard Hub that will not enumerate on USB (see <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md#step-23-lan-rooting-harmony-pro-2400-or-a-standard-hub-that-will-not-enumerate-on-usb">LAN rooting in the first-install guide</a>). Once a Hub is already running Harmony-NG, updates happen over the network.</p>
       </details>
       <details class="faq">
         <summary>My app cannot find the Hub on my local network.</summary>
@@ -72,7 +76,7 @@
       </details>
       <details class="faq">
         <summary>Where do official releases come from?</summary>
-        <p>All official Harmony-NG firmware, installers, APKs, plugins, and signed checksums are published strictly under <a href="https://github.com/Harmony-NG">github.com/Harmony-NG</a>. Third-party forks use different signing keys and cannot be mixed with official online updates.</p>
+        <p>All official files are published under <a href="https://github.com/Harmony-NG">github.com/Harmony-NG</a>. Online Hub updates (<code>manifest.json.sig</code>), plugin catalogs, and the Android APK are cryptographically signed; release archives and installers are unsigned and published alongside <code>sha256sums.txt</code> on GitHub Releases.</p>
       </details>
       <details class="faq">
         <summary>How do I report a security issue privately?</summary>

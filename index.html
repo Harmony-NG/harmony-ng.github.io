@@ -10,8 +10,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harmony-ng.dev/">
   <meta property="og:title" content="Harmony-NG · Your Harmony Hub, Completely Local">
-  <meta property="og:description" content="Open Linux 6.18 firmware, cross-platform installers, Svelte web console, Home Assistant integration, plugins, and client apps for Logitech Harmony Hubs and remotes.">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:description" content="Open Linux 6.18 firmware, cross-platform installers, local web console, Home Assistant integration, plugins, and client apps for Logitech Harmony Hubs and remotes.">
+  <meta property="og:image" content="https://harmony-ng.dev/assets/og-image.png">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="icon" href="assets/icon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
 </head>
@@ -20,10 +23,9 @@
   <div class="wrap bar">
     <div class="brand-group">
       <a class="brand" href="#top">
-        <img src="assets/icon.svg" alt="" width="28" height="28">
-        Harmony-NG
+        <img class="brand-logo" src="assets/logo.png" alt="Harmony-NG" height="28">
       </a>
-      <span class="edition">Official v4.0.1</span>
+      <span class="edition">Official <span data-stable-version>v4.0.1</span></span>
     </div>
     <nav class="topnav" aria-label="Primary">
       <a class="hide-sm" href="#downloads">Downloads</a>
@@ -42,14 +44,14 @@
     <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Open source · Linux 6.18 · No cloud required</div>
     <h1>Your Harmony Hub, completely local.</h1>
     <p class="lead">
-      Replace Logitech’s cloud with open-source firmware for Harmony Hubs and touchscreen remotes, a fast local web console, official installers for Windows, macOS and Linux, a plugin marketplace, Home Assistant integration, and native client apps.
+      Replace Logitech’s cloud with open-source firmware for Harmony Hubs and touchscreen remotes, a fast local web console, official installers for Windows, macOS and Linux, a plugin marketplace, Home Assistant integration, and client apps in development.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="#downloads">Download Installers ↓</a>
       <a class="btn secondary" href="https://github.com/Harmony-NG/harmony-ng/releases">GitHub Releases ↗</a>
     </div>
     <div class="metric-strip" aria-label="Highlights">
-      <span><strong>Stable v4.0.1</strong> · Pre-release v4.1.1</span>
+      <span><strong>Stable <span data-stable-version>v4.0.1</span></strong><span data-pre-block> · Pre-release <span data-pre-version>v4.1.2</span></span></span>
       <span class="sep" aria-hidden="true">·</span>
       <span><strong>Local IR, BT &amp; RF</strong> + plugins</span>
       <span class="sep" aria-hidden="true">·</span>
@@ -59,26 +61,19 @@
     </div>
   </div>
 
-  <section class="tight-top" aria-labelledby="compare-heading">
-    <div class="compare-stack">
-      <div class="compare-block">
-        <figure>
-          <div class="compare-legend" aria-hidden="true">
-            <span>← Hub Web App (Device View)</span>
-            <span class="right">Svelte Web Console (Remote View) →</span>
+  <section class="tight-top" id="showcase" aria-labelledby="showcase-heading">
+    <div class="showcase">
+      <figure>
+        <div class="showcase-grid">
+          <div class="showcase-frame">
+            <img src="assets/webapp_device.png" alt="Harmony-NG local web console desktop device view">
           </div>
-          <div class="compare fullbleed" data-compare data-initial="50" role="slider" tabindex="0" aria-label="Compare Harmony-NG web console views" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <div class="compare-layer compare-after">
-              <img src="assets/webapp-dark.png" alt="Harmony-NG Svelte web console remote view">
-            </div>
-            <div class="compare-layer compare-before">
-              <img src="assets/webapp-light.png" alt="Harmony-NG web app device view">
-            </div>
-            <div class="compare-line" aria-hidden="true"></div>
+          <div class="showcase-frame">
+            <img src="assets/webapp_remote.png" alt="Harmony-NG local web console mobile remote view">
           </div>
-          <figcaption id="compare-heading">Drag across the preview to compare the local web console served directly from your Hub.</figcaption>
-        </figure>
-      </div>
+        </div>
+        <figcaption id="showcase-heading">The local web console served directly from your Harmony-NG Hub on desktop and mobile browsers.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -86,182 +81,170 @@
     <div class="sec-head">
       <div class="kicker">Official Downloads</div>
       <h2 id="downloads-title">Installers &amp; Firmware</h2>
-      <p>Every download below links directly to official releases on <code>github.com/Harmony-NG</code>. Use <strong>v4.0.1</strong> for everyday setups, or try <strong>v4.1.1</strong> (pre-release) for testing.</p>
+      <p>Every download below links directly to official releases on <code>github.com/Harmony-NG</code>. Use <strong data-stable-version>v4.0.1</strong> for everyday setups<span data-pre-block>, or try <strong data-pre-version>v4.1.2</strong> (pre-release) for testing</span>.</p>
     </div>
 
     <div class="release-bar">
-      <span class="pill merged" data-stable-status>Latest stable: v4.0.1</span>
-      <span class="pill warn" data-pre-status>Pre-release: v4.1.1</span>
+      <span class="pill merged">Latest stable: <span data-stable-version>v4.0.1</span></span>
+      <span class="pill warn" data-pre-block>Pre-release: <span data-pre-version>v4.1.2</span></span>
       <a href="https://github.com/Harmony-NG/harmony-ng/releases">All Releases ↗</a>
     </div>
 
     <div data-tabs>
       <div class="seg-wrap">
         <div class="seg-bar" role="tablist" aria-label="Choose platform">
-          <button class="seg-btn" role="tab" type="button" data-tab="win" aria-selected="true">Windows</button>
-          <button class="seg-btn" role="tab" type="button" data-tab="mac" aria-selected="false">macOS</button>
-          <button class="seg-btn" role="tab" type="button" data-tab="linux" aria-selected="false">Linux / Pi</button>
-          <button class="seg-btn" role="tab" type="button" data-tab="android" aria-selected="false">Android</button>
-          <button class="seg-btn" role="tab" type="button" data-tab="apple" aria-selected="false">iOS / Apple</button>
-          <button class="seg-btn" role="tab" type="button" data-tab="firmware" aria-selected="false">Firmware &amp; Web UI</button>
+          <button class="seg-btn" id="tab-win" role="tab" type="button" data-tab="win" aria-selected="true" aria-controls="panel-win">Windows</button>
+          <button class="seg-btn" id="tab-mac" role="tab" type="button" data-tab="mac" aria-selected="false" aria-controls="panel-mac">macOS</button>
+          <button class="seg-btn" id="tab-linux" role="tab" type="button" data-tab="linux" aria-selected="false" aria-controls="panel-linux">Linux / Pi</button>
+          <button class="seg-btn" id="tab-android" role="tab" type="button" data-tab="android" aria-selected="false" aria-controls="panel-android">Android</button>
+          <button class="seg-btn" id="tab-apple" role="tab" type="button" data-tab="apple" aria-selected="false" aria-controls="panel-apple">iOS / Apple</button>
+          <button class="seg-btn" id="tab-firmware" role="tab" type="button" data-tab="firmware" aria-selected="false" aria-controls="panel-firmware">Firmware &amp; Web UI</button>
         </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="win">
+      <div class="platform-panel no-shot" id="panel-win" role="tabpanel" data-panel="win" aria-labelledby="tab-win">
         <div class="platform-info">
           <span class="pill merged">Official Installer · Windows x64</span>
           <h3>Harmony-NG Installer for Windows</h3>
-          <p>Guided desktop installer for flashing a Logitech Harmony Hub over USB or Wi-Fi and updating Harmony touchscreen remotes, keeping your existing devices, activities, and learned IR commands.</p>
+          <p>Guided desktop installer for flashing a Logitech Harmony Hub over USB and updating Harmony touchscreen remotes. A first install over USB backs up your stock Hub and imports your devices, activities, and most learned IR commands (see the first-install guide for what is not imported). Network rooting requires a factory reset and removes the existing setup — use it only for Harmony Pro 2400 or a Hub that will not enumerate on USB. Hubs already running Harmony-NG update over the network.</p>
           <ol class="platform-steps">
             <li>Download and extract the ZIP archive.</li>
-            <li>Connect your Hub over USB (recommended) or make sure it is reachable on your local network.</li>
-            <li>Run the installer and follow the on-screen backup and install steps. See the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">first-install guide</a>.</li>
+            <li>Connect your Hub over a USB data cable for a first install.</li>
+            <li>Run the installer. Because the Windows installer is unsigned, Windows SmartScreen may warn — choose <strong>More info → Run anyway</strong>. Follow the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">first-install guide</a> for backup and setup steps.</li>
           </ol>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Stable · v4.0.1</div>
+              <div class="dl-group-label">Stable · <span data-stable-version>v4.0.1</span></div>
               <div class="dl-list">
                 <a class="dl-btn primary" data-stable-re="installer-.*windows-x64\.zip$" data-show-size="true" data-label="Windows Installer ZIP" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-ng-installer-v4.0.1-windows-x64.zip">Windows Installer ZIP (36.2 MiB)</a>
                 <a class="dl-btn" data-stable-re="sha256sums\.txt$" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/sha256sums.txt">SHA-256 Checksums</a>
               </div>
             </div>
-            <div>
-              <div class="dl-group-label">Pre-release (testing) · v4.1.1</div>
+            <div data-pre-block>
+              <div class="dl-group-label">Pre-release (testing) · <span data-pre-version>v4.1.2</span></div>
               <div class="dl-list">
-                <a class="dl-btn" data-pre-re="installer-.*windows-x64\.zip$" data-show-size="true" data-label="Windows Installer ZIP (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-ng-installer-v4.1.1-windows-x64.zip">Windows Installer ZIP (Pre-release, 36.4 MiB)</a>
-                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng/releases/tag/v4.1.1">v4.1.1 Release Notes ↗</a>
+                <a class="dl-btn" data-pre-re="installer-.*windows-x64\.zip$" data-show-size="true" data-label="Windows Installer ZIP (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-ng-installer-v4.1.2-windows-x64.zip">Windows Installer ZIP (Pre-release, 36.4 MiB)</a>
+                <a class="dl-btn" data-pre-notes href="https://github.com/Harmony-NG/harmony-ng/releases/tag/v4.1.2"><span data-pre-version>v4.1.2</span> Release Notes ↗</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="platform-shot">
-          <img src="assets/webapp-dark.png" alt="Harmony-NG local web console after setup">
-        </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="mac" hidden>
+      <div class="platform-panel no-shot" id="panel-mac" role="tabpanel" data-panel="mac" aria-labelledby="tab-mac">
         <div class="platform-info">
           <span class="pill merged">Official Installer · macOS (Apple Silicon &amp; Intel)</span>
           <h3>Harmony-NG Installer for macOS</h3>
-          <p>Native macOS installer packages for both Apple Silicon (<code>arm64</code>) and Intel (<code>x64</code>) Macs to back up, install, and update Harmony Hubs and touchscreen remotes locally.</p>
+          <p>Native macOS installer packages for both Apple Silicon (<code>arm64</code>) and Intel (<code>x64</code>) Macs to back up, install over USB, and update Harmony Hubs and touchscreen remotes locally.</p>
           <ol class="platform-steps">
-            <li>Choose Apple Silicon for M1–M4 Macs, or Intel for older Macs.</li>
+            <li>Choose Apple Silicon (M1 or newer), or Intel for older Macs.</li>
             <li>Extract the ZIP and open the installer app (follow the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">first-install guide</a>).</li>
             <li>If macOS Gatekeeper warns on an unsigned build, right-click → Open or allow it in System Settings → Privacy &amp; Security.</li>
           </ol>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Stable · v4.0.1</div>
+              <div class="dl-group-label">Stable · <span data-stable-version>v4.0.1</span></div>
               <div class="dl-list">
                 <a class="dl-btn primary" data-stable-re="installer-.*macos-arm64\.zip$" data-show-size="true" data-label="Apple Silicon (arm64)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-ng-installer-v4.0.1-macos-arm64.zip">Apple Silicon (arm64, 38.0 MiB)</a>
                 <a class="dl-btn" data-stable-re="installer-.*macos-x64\.zip$" data-show-size="true" data-label="Intel (x64)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-ng-installer-v4.0.1-macos-x64.zip">Intel (x64, 37.8 MiB)</a>
               </div>
             </div>
-            <div>
-              <div class="dl-group-label">Pre-release (testing) · v4.1.1</div>
+            <div data-pre-block>
+              <div class="dl-group-label">Pre-release (testing) · <span data-pre-version>v4.1.2</span></div>
               <div class="dl-list">
-                <a class="dl-btn" data-pre-re="installer-.*macos-arm64\.zip$" data-show-size="true" data-label="Apple Silicon (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-ng-installer-v4.1.1-macos-arm64.zip">Apple Silicon (Pre-release, 38.2 MiB)</a>
-                <a class="dl-btn" data-pre-re="installer-.*macos-x64\.zip$" data-show-size="true" data-label="Intel (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-ng-installer-v4.1.1-macos-x64.zip">Intel (Pre-release, 38.0 MiB)</a>
+                <a class="dl-btn" data-pre-re="installer-.*macos-arm64\.zip$" data-show-size="true" data-label="Apple Silicon (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-ng-installer-v4.1.2-macos-arm64.zip">Apple Silicon (Pre-release, 38.2 MiB)</a>
+                <a class="dl-btn" data-pre-re="installer-.*macos-x64\.zip$" data-show-size="true" data-label="Intel (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-ng-installer-v4.1.2-macos-x64.zip">Intel (Pre-release, 38.0 MiB)</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="platform-shot">
-          <img src="assets/desktop-companion.png" alt="Harmony-NG desktop interface preview">
-        </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="linux" hidden>
+      <div class="platform-panel no-shot" id="panel-linux" role="tabpanel" data-panel="linux" aria-labelledby="tab-linux">
         <div class="platform-info">
           <span class="pill merged">Official Installer · Linux x64 &amp; Raspberry Pi</span>
           <h3>Harmony-NG Installer &amp; Linux Host</h3>
-          <p>Use the Linux installer to set up a Logitech Harmony Hub from a PC, or run Harmony-NG itself on a Raspberry Pi or other Linux box with an optional nRF52840 RF dongle.</p>
+          <p>Use the Linux installer to set up a Logitech Harmony Hub over USB, or run Harmony-NG itself on a Raspberry Pi or other Linux box. RF dongle support arrives in the next <code>harmony-ng-linux</code> release.</p>
+          <ol class="platform-steps">
+            <li>Extract the archive and ensure FUSE 2 is installed on your distribution if using the AppImage.</li>
+            <li>Add the USB udev rule before connecting your Hub over USB.</li>
+            <li>Follow the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">first-install guide</a> for backup and setup steps.</li>
+          </ol>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Hub Installer · Stable v4.0.1</div>
+              <div class="dl-group-label">Hub Installer · Stable <span data-stable-version>v4.0.1</span></div>
               <div class="dl-list">
                 <a class="dl-btn primary" data-stable-re="installer-.*linux-x64\.tar\.gz$" data-show-size="true" data-label="Linux Installer (x64)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-ng-installer-v4.0.1-linux-x64.tar.gz">Linux Installer (x64, 119.3 MiB)</a>
-                <a class="dl-btn" data-pre-re="installer-.*linux-x64\.tar\.gz$" data-show-size="true" data-label="Pre-release v4.1.1" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-ng-installer-v4.1.1-linux-x64.tar.gz">Pre-release v4.1.1 (119.6 MiB)</a>
+                <a class="dl-btn" data-pre-block data-pre-re="installer-.*linux-x64\.tar\.gz$" data-show-size="true" data-label="Linux Installer (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-ng-installer-v4.1.2-linux-x64.tar.gz">Linux Installer (Pre-release, 119.6 MiB)</a>
               </div>
             </div>
             <div>
               <div class="dl-group-label">Run Harmony-NG on Linux / Raspberry Pi</div>
               <div class="dl-list">
-                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng-linux/releases/tag/v4.0.1-1">harmony-ng-linux v4.0.1-1 ↗</a>
-                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng-rf-dongle/releases/tag/v0.1.1">nRF52840 RF Dongle v0.1.1 ↗</a>
+                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng-linux/releases/latest">harmony-ng-linux (latest) ↗</a>
+                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng-rf-dongle/releases/latest">nRF52840 RF Dongle (latest) ↗</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="platform-shot">
-          <img src="assets/desktop-companion.png" alt="Harmony-NG desktop interface on Linux">
-        </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="android" hidden>
+      <div class="platform-panel no-shot" id="panel-android" role="tabpanel" data-panel="android" aria-labelledby="tab-android">
         <div class="platform-info">
           <span class="pill merged">Official APK Available</span>
           <h3>Harmony-NG for Android</h3>
-          <p>Download the official signed release APK directly from GitHub Releases to control your Hub on your local network. The next-generation Svelte + Tauri Android client is also in development at <code>Harmony-NG/harmony-ng-tauri</code>.</p>
+          <p>Download the official signed release APK directly from GitHub Releases to control your Hub on your local network. Two new official client app projects are also in development and not released yet: <code>Harmony-NG/harmony-ng-apps</code> and <code>Harmony-NG/harmony-ng-tauri</code>.</p>
           <ol class="platform-steps">
             <li>Download <code>harmony-hub-release.apk</code> on your phone or tablet.</li>
-            <li>Allow installing from your browser/files app when prompted.</li>
-            <li>Connect to your Hub’s local IP address (mDNS discovery supported).</li>
+            <li>Allow installing from your browser or files app when prompted.</li>
+            <li>Connect to your Hub on the local network (the APK scans your local subnet, or you can enter the Hub’s IP address manually).</li>
           </ol>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Stable · v4.0.1</div>
+              <div class="dl-group-label">Stable · <span data-stable-version>v4.0.1</span></div>
               <div class="dl-list">
                 <a class="dl-btn primary" data-stable-re="harmony-hub-release\.apk$" data-show-size="true" data-label="Android APK (Release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-hub-release.apk">Android APK (Release, 3.9 MiB)</a>
-                <a class="dl-btn" data-pre-re="harmony-hub-release\.apk$" data-show-size="true" data-label="Pre-release APK" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-hub-release.apk">Pre-release APK (3.9 MiB)</a>
+                <a class="dl-btn" data-pre-block data-pre-re="harmony-hub-release\.apk$" data-show-size="true" data-label="Android APK (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-hub-release.apk">Android APK (Pre-release, 3.9 MiB)</a>
               </div>
             </div>
             <div>
-              <div class="dl-group-label">Next-gen Client &amp; Store Status</div>
+              <div class="dl-group-label">Policies &amp; Help</div>
               <div class="dl-list">
-                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng-tauri">harmony-ng-tauri (source) ↗</a>
                 <a class="dl-btn" href="privacy/">Privacy Policy</a>
                 <a class="dl-btn" href="support/">Support</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="platform-shot">
-          <img src="assets/iphone-activities.png" alt="Harmony-NG mobile companion activities screen">
-        </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="apple" hidden>
+      <div class="platform-panel no-shot" id="panel-apple" role="tabpanel" data-panel="apple" aria-labelledby="tab-apple">
         <div class="platform-info">
-          <span class="pill draft">In Development · Store Setup Pending</span>
+          <span class="pill neutral">In Development · Not Released Yet</span>
           <h3>iPhone, iPad, Mac, Apple Watch, Apple TV &amp; Vision Pro</h3>
-          <p>The official native Apple clients are maintained in <code>Harmony-NG/harmony-ng-apps</code> (SwiftUI &amp; GPUI). Official TestFlight and App Store distribution will launch once the project’s Apple Developer Team, canonical bundle IDs, and project domain are finalized.</p>
-          <p>In the meantime, you can use the Hub’s fast mobile-friendly web console in Safari or build directly from source.</p>
+          <p>Official client apps for Apple platforms are in development and not released yet in <code>Harmony-NG/harmony-ng-apps</code> (iOS, iPadOS, macOS, watchOS, tvOS, visionOS) and <code>Harmony-NG/harmony-ng-tauri</code> (macOS). Their built-in Hub setup must not be used on a Hub yet — please use the official installer on this page.</p>
+          <p>The project domain (<code>harmony-ng.dev</code>) and <code>dev.harmonyng.*</code> app IDs are decided. TestFlight and App Store builds will be distributed under a maintainer’s Apple Developer account once the apps use only official releases and plugins. In the meantime, you can use the Hub’s mobile-friendly web console in Safari.</p>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Official Source &amp; Store Metadata</div>
+              <div class="dl-group-label">Distribution Status &amp; Policies</div>
               <div class="dl-list">
-                <a class="dl-btn primary" href="https://github.com/Harmony-NG/harmony-ng-apps">harmony-ng-apps (source) ↗</a>
-                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng/discussions/584">Domain &amp; TestFlight Discussion (#584) ↗</a>
+                <a class="dl-btn" href="https://github.com/Harmony-NG/harmony-ng/discussions/1269">Domain &amp; TestFlight Discussion (#1269) ↗</a>
                 <a class="dl-btn" href="privacy/">Privacy Policy</a>
                 <a class="dl-btn" href="support/">Support</a>
               </div>
             </div>
           </div>
         </div>
-        <div class="platform-shot">
-          <img src="assets/iphone-activities.png" alt="Harmony-NG mobile activities preview">
-        </div>
       </div>
 
-      <div class="platform-panel" role="tabpanel" data-panel="firmware" hidden>
+      <div class="platform-panel" id="panel-firmware" role="tabpanel" data-panel="firmware" aria-labelledby="tab-firmware">
         <div class="platform-info">
           <span class="pill merged">Hub &amp; Remote Archives</span>
           <h3>Direct Firmware &amp; Web UI Packages</h3>
-          <p>Advanced users and Hubs updating offline can grab the signed firmware bundles, touchscreen remote firmware, Web UI archive, and SHA-256 checksums directly. Always verify checksums before flashing.</p>
+          <p>Advanced users and Hubs updating offline can grab the firmware bundles, touchscreen remote firmware, Web UI archive, and <code>sha256sums.txt</code> directly. Online updates (<code>manifest.json.sig</code>) are cryptographically signed; offline archives and <code>sha256sums.txt</code> are unsigned, so verify checksums from the official release page before flashing.</p>
           <div class="dl-groups">
             <div>
-              <div class="dl-group-label">Stable · v4.0.1</div>
+              <div class="dl-group-label">Stable · <span data-stable-version>v4.0.1</span></div>
               <div class="dl-list">
                 <a class="dl-btn primary" data-stable-re="harmony-hub-v.*\.tar\.gz$" data-show-size="true" data-label="Hub Firmware" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-hub-v4.0.1.tar.gz">Hub Firmware (11.1 MiB)</a>
                 <a class="dl-btn" data-stable-re="harmony-remote-v.*\.tar\.gz$" data-show-size="true" data-label="Remote Firmware" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/harmony-remote-v4.0.1.tar.gz">Remote Firmware (7.1 MiB)</a>
@@ -269,18 +252,18 @@
                 <a class="dl-btn" data-stable-re="sha256sums\.txt$" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.0.1/sha256sums.txt">sha256sums.txt</a>
               </div>
             </div>
-            <div>
-              <div class="dl-group-label">Pre-release (testing) · v4.1.1</div>
+            <div data-pre-block>
+              <div class="dl-group-label">Pre-release (testing) · <span data-pre-version>v4.1.2</span></div>
               <div class="dl-list">
-                <a class="dl-btn" data-pre-re="harmony-hub-v.*\.tar\.gz$" data-show-size="true" data-label="Hub (v4.1.1)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-hub-v4.1.1.tar.gz">Hub (11.7 MiB)</a>
-                <a class="dl-btn" data-pre-re="harmony-remote-v.*\.tar\.gz$" data-show-size="true" data-label="Remote (v4.1.1)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-remote-v4.1.1.tar.gz">Remote (6.6 MiB)</a>
-                <a class="dl-btn" data-pre-re="harmony-webui-v.*\.tar\.gz$" data-show-size="true" data-label="Web UI (v4.1.1)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.1/harmony-webui-v4.1.1.tar.gz">Web UI (1.5 MiB)</a>
+                <a class="dl-btn" data-pre-re="harmony-hub-v.*\.tar\.gz$" data-show-size="true" data-label="Hub Firmware (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-hub-v4.1.2.tar.gz">Hub Firmware (Pre-release, 11.7 MiB)</a>
+                <a class="dl-btn" data-pre-re="harmony-remote-v.*\.tar\.gz$" data-show-size="true" data-label="Remote Firmware (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-remote-v4.1.2.tar.gz">Remote Firmware (Pre-release, 6.6 MiB)</a>
+                <a class="dl-btn" data-pre-re="harmony-webui-v.*\.tar\.gz$" data-show-size="true" data-label="Web UI (Pre-release)" href="https://github.com/Harmony-NG/harmony-ng/releases/download/v4.1.2/harmony-webui-v4.1.2.tar.gz">Web UI (Pre-release, 1.5 MiB)</a>
               </div>
             </div>
           </div>
         </div>
         <div class="platform-shot">
-          <img src="assets/remote-activities.png" alt="Harmony-NG touchscreen remote activities view">
+          <img src="assets/remote_touch_home.png" alt="Harmony-NG touchscreen remote home screen">
         </div>
       </div>
     </div>
@@ -299,31 +282,31 @@
         <h3>Built-in Web Console (Desktop &amp; Mobile)</h3>
         <p>Served straight from your Hub at its local IP address. Manage activities, devices, IR learning, button maps, Bluetooth hosts, updates, backups, and plugins from any modern browser — including phones and tablets.</p>
         <div class="bento-media">
-          <img src="assets/webapp-dark.png" alt="Svelte web console dark mode">
-          <img src="assets/webapp-light.png" alt="Web console device view">
+          <img src="assets/webapp_device.png" alt="Harmony-NG web console device view">
+          <img src="assets/webapp_activities.png" alt="Harmony-NG web console activities view">
         </div>
       </article>
 
       <article class="bento-card bento-5">
-        <span class="pill merged">Hub &amp; Remote Firmware</span>
+        <span class="pill merged">Touchscreen &amp; Companion Remotes</span>
         <h3>Touchscreen &amp; Companion Remotes</h3>
-        <p>Native Harmony-NG firmware brings fast local control, customizable themes, weather widgets, receiver status, and remote plugins directly to Harmony touchscreen and RF remotes.</p>
+        <p>Touchscreen remotes run Harmony-NG remote firmware with customizable themes and (in the 4.1 pre-release) remote plugins such as Weather. The Companion remote keeps its own firmware and works directly with the Harmony-NG Hub.</p>
         <div class="bento-media">
-          <img src="assets/remote-activities.png" alt="Remote activities screen">
-          <img src="assets/remote-numpad.png" alt="Remote number pad screen">
+          <img src="assets/remote_activities.png" alt="Harmony-NG touchscreen remote activities screen">
+          <img src="assets/remote_numpad.png" alt="Harmony-NG touchscreen remote number pad screen">
         </div>
       </article>
 
       <article class="bento-card bento-6">
-        <span class="pill draft">Source Available · Releases Coming</span>
-        <h3>Native Apps (GPUI &amp; SwiftUI)</h3>
-        <p>Cross-platform client apps for iPhone, iPad, Apple Watch, Apple TV, Vision Pro, desktop (Windows, macOS, Linux), Android, and Pebble are maintained in <a href="https://github.com/Harmony-NG/harmony-ng-apps">Harmony-NG/harmony-ng-apps</a>.</p>
+        <span class="pill neutral">In Development · Not Released Yet</span>
+        <h3>Native Apps (<code>harmony-ng-apps</code>)</h3>
+        <p>Official client app project for iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Windows, Linux, Android, and Pebble. In development and not ready for user installs yet.</p>
       </article>
 
       <article class="bento-card bento-6">
-        <span class="pill draft">Source Available · Releases Coming</span>
-        <h3>Svelte + Tauri App</h3>
-        <p>Lightweight desktop and Android wrapper around the Hub’s Svelte web console with native mDNS discovery and system tray controls at <a href="https://github.com/Harmony-NG/harmony-ng-tauri">Harmony-NG/harmony-ng-tauri</a>.</p>
+        <span class="pill neutral">In Development · Not Released Yet</span>
+        <h3>Svelte + Tauri App (<code>harmony-ng-tauri</code>)</h3>
+        <p>Official client app project for Windows, macOS, Linux, and Android wrapping the Hub’s Svelte web console with native mDNS discovery and system tray controls. In development and not ready for user installs yet.</p>
       </article>
     </div>
   </section>
@@ -342,38 +325,38 @@
           <span class="pill merged">Signed Catalog</span>
         </div>
         <h3>Hub Plugins</h3>
-        <p>Control Apple TV, Samsung TV &amp; Soundbar, LG webOS, Sony Bravia/Audio, Denon/Marantz, Onkyo, Yamaha, Sonos, WiiM, Eversolo, Roku, Fire TV, PS3/PS5, Xbox, Wake-on-LAN, and Matter.</p>
+        <p>Control Apple TV, Samsung TV &amp; Soundbar, LG webOS, Sony Bravia/Audio, Denon/Marantz, Onkyo, Yamaha, Sonos, WiiM, Eversolo, Roku, Fire TV, PS3/PS5, Xbox, and Wake-on-LAN, and expose Hub activities to Apple Home and Google Home via the Matter plugin.</p>
         <div class="eco-meta"><a href="https://github.com/Harmony-NG/harmony-ng-plugins">harmony-ng-plugins ↗</a></div>
       </article>
 
       <article class="eco-card">
         <div class="eco-head">
           <div class="eco-icon" aria-hidden="true">🏠</div>
-          <span class="pill merged">v1.0.1</span>
+          <span class="pill merged">Official Integration</span>
         </div>
         <h3>Home Assistant</h3>
         <p>Official integration pushing activities, devices, remotes, and Bluetooth hosts live over WebSocket.</p>
-        <div class="eco-meta"><a href="https://github.com/Harmony-NG/ha-harmony-ng">ha-harmony-ng ↗</a></div>
+        <div class="eco-meta"><a href="https://github.com/Harmony-NG/ha-harmony-ng/releases/latest">ha-harmony-ng (latest) ↗</a></div>
       </article>
 
       <article class="eco-card">
         <div class="eco-head">
           <div class="eco-icon" aria-hidden="true">⌚</div>
-          <span class="pill merged">Remote Catalog</span>
+          <span class="pill warn">Pre-release (4.1+)</span>
         </div>
         <h3>Remote Plugins &amp; Themes</h3>
-        <p>Add Weather and installable Light/Dark themes directly on Harmony touchscreen remotes.</p>
+        <p>Add Weather and installable Light/Dark themes directly on Harmony touchscreen remotes (requires the 4.1 pre-release).</p>
         <div class="eco-meta"><a href="https://github.com/Harmony-NG/harmony-ng-remote-plugins">harmony-ng-remote-plugins ↗</a></div>
       </article>
 
       <article class="eco-card">
         <div class="eco-head">
           <div class="eco-icon" aria-hidden="true">🐧</div>
-          <span class="pill merged">v4.0.1-1</span>
+          <span class="pill merged">Linux Host</span>
         </div>
         <h3>Linux &amp; RF Dongle</h3>
-        <p>Run Harmony-NG on a Raspberry Pi or Linux host instead of a Hub, with nRF52840 dongle firmware for RF remotes.</p>
-        <div class="eco-meta"><a href="https://github.com/Harmony-NG/harmony-ng-linux">harmony-ng-linux ↗</a> · <a href="https://github.com/Harmony-NG/harmony-ng-rf-dongle">RF dongle ↗</a></div>
+        <p>Run Harmony-NG on a Raspberry Pi or Linux host instead of a Hub. nRF52840 RF dongle support arrives in the next <code>harmony-ng-linux</code> release.</p>
+        <div class="eco-meta"><a href="https://github.com/Harmony-NG/harmony-ng-linux/releases/latest">harmony-ng-linux ↗</a> · <a href="https://github.com/Harmony-NG/harmony-ng-rf-dongle/releases/latest">RF dongle ↗</a></div>
       </article>
     </div>
 
@@ -383,8 +366,8 @@
         <p>Browse channel and device logos with zero bundled trademarks via static JSON indexes at <a href="https://github.com/Harmony-NG/icon-catalog">Harmony-NG/icon-catalog ↗</a>.</p>
       </div>
       <div>
-        <h4>Verify Every Download</h4>
-        <p>All firmware bundles are signed and published alongside <code>sha256sums.txt</code> on GitHub Releases. Unofficial third-party forks use separate signing keys and are not interchangeable with official releases.</p>
+        <h4>Official Releases &amp; Verification</h4>
+        <p>All official files are published under <a href="https://github.com/Harmony-NG">github.com/Harmony-NG</a>. Online Hub updates (<code>manifest.json.sig</code>), plugin catalogs, and the Android APK are cryptographically signed; release archives and installers are unsigned and published alongside <code>sha256sums.txt</code> on GitHub Releases.</p>
       </div>
     </div>
   </section>
@@ -402,7 +385,7 @@
       <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/PLUGINS.md"><span>Plugin Developer Guide</span><span aria-hidden="true">↗</span></a>
       <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/OFFLINE_UNBRICK_AND_ROOT_GUIDE.md"><span>Recovery &amp; Unbrick Guide</span><span aria-hidden="true">↗</span></a>
       <a href="support/"><span>Support &amp; FAQ</span><span aria-hidden="true">→</span></a>
-      <a href="privacy/"><span>Privacy Policy (iOS &amp; Android)</span><span aria-hidden="true">→</span></a>
+      <a href="privacy/"><span>Privacy Policy</span><span aria-hidden="true">→</span></a>
       <a href="https://github.com/Harmony-NG/harmony-ng/discussions"><span>Community Discussions</span><span aria-hidden="true">↗</span></a>
     </div>
   </section>
