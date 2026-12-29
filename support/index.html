@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Support &amp; Troubleshooting · Harmony-NG</title>
+  <link rel="canonical" href="https://harmony-ng.dev/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harmony-ng.dev/support/">
+  <meta name="description" content="Official Harmony-NG support, installation guides, FAQ, and issue trackers for Hub firmware, remotes, installers, plugins, Android, Apple, and Home Assistant.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-group">
+      <a class="brand" href="../">
+        <img src="../assets/icon.svg" alt="" width="28" height="28">
+        Harmony-NG
+      </a>
+      <span class="edition">Support</span>
+    </div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../#downloads">Downloads</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/Harmony-NG">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="text-align:left;padding-bottom:18px;">
+    <div class="eyebrow">Official Support</div>
+    <h1 style="margin-left:0;font-size:clamp(1.9rem,3.6vw,2.75rem);">Support &amp; Troubleshooting</h1>
+    <p class="lead" style="margin-left:0;">
+      Find installation guides, report bugs in the right repository, and verify you are running official <code>Harmony-NG</code> releases.
+    </p>
+  </div>
+
+  <section style="padding-top:12px;">
+    <div class="resources">
+      <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md"><span>Hub First-Install Guide</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_REMOTE.md"><span>Remote First-Install Guide</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/OFFLINE_UNBRICK_AND_ROOT_GUIDE.md"><span>Recovery &amp; Unbrick Guide</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng/issues"><span>Firmware &amp; Installer Issues</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng-apps/issues"><span>Native App Issues</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng-plugins/issues"><span>Plugin Issues</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/ha-harmony-ng/issues"><span>Home Assistant Issues</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng-tauri/issues"><span>Tauri App Issues</span><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Harmony-NG/harmony-ng/discussions"><span>Q&amp;A Discussions</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <div class="sec-head" style="text-align:left;margin-left:0;">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="prose" style="max-width:none;">
+      <details class="faq" open>
+        <summary>Does Harmony-NG keep my existing devices, activities, and learned IR commands?</summary>
+        <p>Yes. The official installer backs up your Hub configuration first and transfers your devices, activities, and manually learned IR commands when installing Harmony-NG.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I flash my Hub over USB or Wi-Fi?</summary>
+        <p>USB data cable is recommended whenever possible because it avoids Wi-Fi dropouts during the install. See the <a href="https://github.com/Harmony-NG/harmony-ng/blob/main/docs/FIRST_INSTALL_HUB.md">Hub first-install guide</a> for details.</p>
+      </details>
+      <details class="faq">
+        <summary>My app cannot find the Hub on my local network.</summary>
+        <p>Ensure your phone or computer is on the same local subnet as the Hub (not a guest Wi-Fi with client isolation), allow Local Network permission in OS settings, or add the Hub manually using its IP address.</p>
+      </details>
+      <details class="faq">
+        <summary>Where do official releases come from?</summary>
+        <p>All official Harmony-NG firmware, installers, APKs, plugins, and signed checksums are published strictly under <a href="https://github.com/Harmony-NG">github.com/Harmony-NG</a>. Third-party forks use different signing keys and cannot be mixed with official online updates.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I report a security issue privately?</summary>
+        <p>Please use <a href="https://github.com/Harmony-NG/harmony-ng/security">GitHub Security Advisories</a> instead of posting credentials, tokens, or vulnerabilities in public issues.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>Harmony-NG is an open-source community project, not affiliated with Logitech.</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="../">Home</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/Harmony-NG">GitHub Org</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Privacy Policy · Harmony-NG</title>
+  <link rel="canonical" href="https://harmony-ng.dev/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harmony-ng.dev/privacy/">
+  <meta name="description" content="How Harmony-NG apps for iOS, iPadOS, macOS, tvOS, watchOS, visionOS, Android, Windows, and Linux handle local Hub access, credentials, diagnostics, and optional online lookups.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-group">
+      <a class="brand" href="../">
+        <img src="../assets/icon.svg" alt="" width="28" height="28">
+        Harmony-NG
+      </a>
+      <span class="edition">Privacy</span>
+    </div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../#downloads">Downloads</a>
+      <a href="../support/">Support</a>
+      <a href="https://github.com/Harmony-NG">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="text-align:left;padding-bottom:18px;">
+    <div class="eyebrow">iOS, Apple platforms, Android &amp; Desktop · Updated December 2026</div>
+    <h1 style="margin-left:0;font-size:clamp(1.9rem,3.6vw,2.75rem);">Privacy Policy</h1>
+    <p class="lead" style="margin-left:0;">
+      Harmony-NG connects your device directly to your Harmony-NG Hub over your local network. The project operates no cloud account system, advertising network, or analytics service, and does not sell your data or track you across apps or websites.
+    </p>
+  </div>
+
+  <div class="prose" style="max-width:none;padding-bottom:44px;">
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">1. Local Hub communication</h2>
+      <p>Harmony-NG apps use local network access (Bonjour / mDNS) to discover nearby Hubs on your Wi-Fi or Ethernet network. When you connect to a Hub, the app exchanges data directly with it to sign in, list activities and devices, send remote commands, and edit configuration. Your Hub stores its own configuration and logs locally.</p>
+      <p>Standard Hub traffic uses unencrypted HTTP and WebSockets on your LAN. Use Harmony-NG on a trusted home network, set a Hub password, and do not expose the Hub directly to the public internet. You can revoke Local Network permission at any time in your device’s system settings (which stops local control).</p>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">2. Stored Hubs, sign-ins, and credentials</h2>
+      <p>Saved Hub names, addresses, and your selected Hub are stored only on your device. Where supported, sign-in tokens are stored using platform secure storage (such as Apple Keychain on iOS/macOS or local app storage on Android and desktop). Apps do not transmit Hub credentials to any project-operated server.</p>
+      <p>Use <strong>Sign out</strong> while connected to revoke a session token on the Hub, or <strong>Forget this Hub</strong> to remove local saved data without modifying your Hub.</p>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">3. Optional online lookups</h2>
+      <p>Core control works offline on your LAN. Certain optional features contact third-party services only when you enable or open them:</p>
+      <ul style="color:var(--muted);font-size:0.92rem;margin:8px 0 0;padding-left:20px;">
+        <li><strong>Updates &amp; plugins:</strong> Checking for or downloading Hub/remote firmware or plugins contacts GitHub Releases and the plugin catalog CDN.</li>
+        <li><strong>Online icon catalog:</strong> Searching icons in the opt-in catalog fetches static JSON indexes from GitHub / jsDelivr (no trademarks bundled, no Hub credentials sent).</li>
+        <li><strong>Optional cover art / metadata:</strong> When enabled in Now Playing views, song/film/series titles may be queried against public metadata APIs (such as Apple iTunes Search or TVmaze). Standard web request metadata (such as your IP address) is seen by those providers; no Hub credentials are shared.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">4. Diagnostics &amp; crash reports</h2>
+      <p>Apps may keep a small rotating log of recent connection errors locally on your device so you can troubleshoot issues. If you copy or share a diagnostic report, review it first and redact any local addresses, tokens, or device names you prefer not to post publicly.</p>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">5. App Store, TestFlight &amp; Google Play</h2>
+      <p>If you install Harmony-NG through Apple TestFlight, the App Store, Google Play, Microsoft Store, or Flathub, those platform providers process install, crash, and feedback data according to their own privacy policies. Crash logs or feedback you choose to submit through TestFlight or Google Play are visible only to the project maintainers to fix bugs.</p>
+    </div>
+
+    <div class="faq">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">6. Children’s privacy &amp; changes</h2>
+      <p>Harmony-NG does not knowingly collect personal information from anyone, including children. Updates to this policy will be published on this page with the revision date updated above.</p>
+    </div>
+
+    <div class="faq" id="contact">
+      <h2 style="margin:0 0 8px;font-size:1.15rem;">7. Contact</h2>
+      <p>Questions about privacy or security can be posted in <a href="https://github.com/Harmony-NG/harmony-ng/discussions">Harmony-NG Discussions</a> or reported via <a href="https://github.com/Harmony-NG/harmony-ng/issues">GitHub Issues</a> (or <a href="https://github.com/Harmony-NG/harmony-ng/security">Security Advisories</a> for private vulnerability reports).</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>Harmony-NG is an open-source community project, not affiliated with Logitech.</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="../">Home</a>
+      <a href="../support/">Support</a>
+      <a href="https://github.com/Harmony-NG">GitHub Org</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
