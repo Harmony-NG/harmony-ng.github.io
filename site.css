@@ -1,8 +1,10 @@
 /* Harmony-NG Project Website */
 :root {
+  color-scheme: light dark;
   --bg: #f6f7fa;
   --surface: #ffffff;
   --surface-subtle: #eff2f7;
+  --tab-active: #ffffff;
   --border: #e3e6ef;
   --border-strong: #cdd3e0;
   --text: #0f1218;
@@ -10,19 +12,65 @@
   --muted-light: #525969;
   --ink: #0f1218;
   --ink-hover: #232836;
+  --on-ink: #ffffff;
   --accent: #c2410c;
   --accent-soft: #fff3ec;
+  --accent-border: rgba(194, 65, 12, 0.25);
   --blue: #1d4ed8;
   --blue-soft: #eef4ff;
   --green-bg: #ecfdf3;
   --green-ink: #065f46;
   --green-border: #abefc6;
+  --warn-bg: #fffaeb;
+  --warn-ink: #9a3412;
+  --warn-border: #fedf89;
+  --code-bg: rgba(15, 23, 42, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --glow-accent: rgba(194, 65, 12, 0.06);
+  --glow-blue: rgba(29, 78, 216, 0.05);
   --radius: 18px;
   --radius-sm: 11px;
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 20px 50px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.05);
   --max: 1100px;
+}
+
+/* Dark mode: follows the setting of the system or browser. Only colours change.
+   Based on the Dark theme of the web app (app/ui/src/lib/design/tokens.css in harmony-ng). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0e17;
+    --surface: #161f2e;
+    --surface-subtle: #1c2739;
+    --tab-active: #364763;
+    --border: #243045;
+    --border-strong: #41506a;
+    --text: #f1f5f9;
+    --muted: #a9b4c4;
+    --muted-light: #9ca8ba;
+    --ink: #f1f5f9;
+    --ink-hover: #d5dce6;
+    --on-ink: #0f1218;
+    --accent: #f2b036;
+    --accent-soft: #2a1f0f;
+    --accent-border: rgba(242, 176, 54, 0.35);
+    --blue: #93c5fd;
+    --blue-soft: #1a2c4b;
+    --green-bg: #0d2f24;
+    --green-ink: #86efac;
+    --green-border: #1e5c45;
+    --warn-bg: #33260b;
+    --warn-ink: #fcd34d;
+    --warn-border: #6b4f14;
+    --code-bg: rgba(226, 232, 240, 0.1);
+    --header-bg: rgba(15, 21, 34, 0.92);
+    --glow-accent: rgba(242, 176, 54, 0.07);
+    --glow-blue: rgba(96, 165, 250, 0.08);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,8 +80,8 @@ body {
   overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
   background:
-    radial-gradient(1000px 440px at 50% -40px, rgba(194, 65, 12, 0.06), transparent 68%),
-    radial-gradient(900px 380px at 80% 0, rgba(29, 78, 216, 0.05), transparent 65%),
+    radial-gradient(1000px 440px at 50% -40px, var(--glow-accent), transparent 68%),
+    radial-gradient(900px 380px at 80% 0, var(--glow-blue), transparent 65%),
     var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -48,7 +96,7 @@ img { max-width: 100%; height: auto; display: block; }
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.86em;
-  background: rgba(15, 23, 42, 0.06);
+  background: var(--code-bg);
   padding: 2px 6px;
   border-radius: 6px;
   color: var(--text);
@@ -62,7 +110,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(16px);
   border-bottom: 1px solid var(--border);
 }
@@ -91,7 +139,7 @@ header {
   font-weight: 650;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(194, 65, 12, 0.25);
+  border: 1px solid var(--accent-border);
   white-space: nowrap;
 }
 .topnav { display: flex; align-items: center; gap: 18px; }
@@ -99,7 +147,7 @@ header {
 .topnav a:hover { color: var(--text); text-decoration: none; }
 .nav-cta {
   background: var(--ink);
-  color: #fff !important;
+  color: var(--on-ink) !important;
   padding: 7px 14px;
   border-radius: 999px;
   font-weight: 600 !important;
@@ -157,7 +205,7 @@ header {
   transition: transform 0.12s ease, background 0.12s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
-.btn.primary { background: var(--ink); color: #fff; box-shadow: var(--shadow-sm); }
+.btn.primary { background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-sm); }
 .btn.primary:hover { background: var(--ink-hover); }
 .btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
 .btn.secondary:hover { background: var(--surface-subtle); }
@@ -240,7 +288,7 @@ section.tight-top { padding-top: 10px; }
   cursor: pointer;
 }
 .seg-btn[aria-selected="true"] {
-  background: var(--surface);
+  background: var(--tab-active);
   color: var(--text);
   box-shadow: var(--shadow-xs);
 }
@@ -302,9 +350,9 @@ section.tight-top { padding-top: 10px; }
   border: 1px solid var(--green-border);
 }
 .pill.warn {
-  background: #fffaeb;
-  color: #9a3412;
-  border: 1px solid #fedf89;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-border);
 }
 .pill.neutral {
   background: var(--surface-subtle);
@@ -336,7 +384,7 @@ section.tight-top { padding-top: 10px; }
   font-weight: 600;
 }
 .dl-btn:hover { background: var(--surface-subtle); text-decoration: none; }
-.dl-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dl-btn.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 .dl-btn.primary:hover { background: var(--ink-hover); }
 
 /* Bento grid */
