@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Privacy Policy · Harmony-NG</title>
+  <link rel="canonical" href="https://harmony-ng.dev/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harmony-ng.dev/privacy/">
+  <meta property="og:title" content="Privacy Policy · Harmony-NG">
+  <meta property="og:description" content="What the Harmony-NG Hub, client apps, desktop installer, and website contact over the network, when, and how to turn optional connections off.">
+  <meta property="og:image" content="https://harmony-ng.dev/assets/og-image.png">
+  <meta name="description" content="What the Harmony-NG Hub, client apps, desktop installer, and website contact over the network, when, and how to turn optional connections off.">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="icon" href="../assets/icon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand-group">
+      <a class="brand" href="../">
+        <img class="brand-logo" src="../assets/logo.png" alt="Harmony-NG" height="28">
+      </a>
+      <span class="edition">Privacy</span>
+    </div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../#downloads">Downloads</a>
+      <a href="../support/">Support</a>
+      <a class="hide-xs" href="https://github.com/Harmony-NG">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="text-align:left;padding-bottom:18px;">
+    <div class="eyebrow">Hub, Apps, Installer &amp; Website · Updated December 2026</div>
+    <h1 style="margin-left:0;font-size:clamp(1.9rem,3.6vw,2.75rem);">Privacy Policy</h1>
+    <p class="lead" style="margin-left:0;">
+      Harmony-NG operates no cloud account system, advertising network, or analytics service, and does not sell your data or track you across apps or websites. This page explains the network connections made by the Hub, client apps, desktop installer, and this website.
+    </p>
+  </div>
+
+  <div class="prose" style="max-width:none;padding-bottom:44px;">
+    <div class="faq">
+      <h2>1. Harmony-NG Hub</h2>
+      <p>The Hub stores your configuration, devices, activities, and logs locally and communicates on your LAN over HTTP and WebSockets. Use it on a trusted home network, set a Hub password, and do not expose it directly to the public internet.</p>
+      <ul>
+        <li><strong>Time synchronization (at boot and every 4 hours):</strong> Queries <code>pool.ntp.org</code> to set and maintain the system clock, and can also query <code>time.cloudflare.com</code> and <code>time.google.com</code> when the first servers do not answer or disagree. You can change the first NTP server in Hub settings; the fallback servers remain built in.</li>
+        <li><strong>Automatic update check (from 4.1, on by default):</strong> Fetches small public version files from <code>raw.githubusercontent.com</code> shortly after boot and once a day. It sends no Hub ID, installed version, or settings, and never installs anything automatically. You can turn off the Hub’s daily check via <strong>Check for updates every day</strong> in the web app’s update settings (sets <code>auto_update_check: false</code>); even with that switch off, opening the web app when the last check is more than a day old or unknown still asks the Hub to check.</li>
+        <li><strong>Manual update &amp; plugin installs:</strong> When you request an update or install/refresh plugins, the Hub downloads signed manifests and packages from <code>raw.githubusercontent.com</code>, GitHub, and jsDelivr.</li>
+        <li><strong>Infrared code databases, device templates &amp; Icon Catalog:</strong> Searching or importing IR codes, device templates, or opt-in channel/device icons fetches public files from GitHub and jsDelivr when you open or use those screens.</li>
+        <li><strong>Weather plugin (4.1 or newer, optional):</strong> If you install and configure the Weather plugin, it sends your configured town/location to Open-Meteo to retrieve forecasts. Disable or remove the plugin to stop these requests.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>2. Client Apps</h2>
+      <p>Official client apps connect directly to your Hub on your local network and send no Hub credentials or telemetry to any project-operated server.</p>
+      <ul>
+        <li><strong>Startup version check (current Android APK &amp; legacy web UI):</strong> Each time the current Android APK connects to a Hub at startup (and when opening the legacy web UI in a browser), the device reads <code>VERSION</code>, <code>VERSION_V4</code>, and <code>release.json</code> from <code>raw.githubusercontent.com</code> (falling back to <code>api.github.com</code>). There is no setting to turn this off.</li>
+        <li><strong>Hub discovery:</strong> The current Android APK discovers Hubs by scanning your local subnet (or you can enter the Hub’s IP address manually). The client apps in development use Bonjour / mDNS where supported. You can revoke Local Network permission in your OS settings at any time to stop local discovery and control.</li>
+        <li><strong>Stored Hubs &amp; credentials:</strong> Saved Hub names, addresses, and sign-in tokens are stored only on your device (using platform secure storage such as Apple Keychain where supported). Use <strong>Sign out</strong> to revoke a session token on the Hub, or <strong>Forget this Hub</strong> to remove local saved data.</li>
+        <li><strong>Optional Now Playing metadata:</strong> When enabled in Now Playing views, song, film, or series titles may be queried against public metadata APIs (such as Apple iTunes Search or TVmaze). Standard web request metadata (such as your IP address) is seen by those providers; no Hub credentials are shared.</li>
+        <li><strong>Local diagnostics:</strong> Apps may keep a small rotating log of recent connection errors locally on your device for troubleshooting. Review and redact any local addresses, tokens, or device names before posting logs publicly.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>3. Desktop Installer</h2>
+      <p>The official desktop installer runs locally on Windows, macOS, or Linux, already bundles the Harmony-NG Hub and remote files in its archive, and communicates with your Hub over USB or your local network. It collects no telemetry and does not download Harmony-NG from GitHub Releases.</p>
+      <ul>
+        <li><strong>Logitech stock firmware check &amp; download:</strong> When rooting or recovering a stock Hub, the installer contacts Logitech’s update service (<code>sus.dhg.myharmony.com</code>) for the firmware check and Logitech stock firmware when needed.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>4. Website (<code>harmony-ng.dev</code>)</h2>
+      <ul>
+        <li><strong>Hosting:</strong> This site is hosted on GitHub Pages. GitHub may log visitor IP addresses and standard request metadata in accordance with the GitHub Privacy Statement.</li>
+        <li><strong>Live release metadata:</strong> On every visit to the landing page, <code>site.js</code> requests public release metadata from <code>api.github.com/repos/Harmony-NG/harmony-ng/releases</code> (with no cookies, no credentials, and <code>no-referrer</code>) to display current version numbers, sizes, and download links. Disabling JavaScript prevents this request while keeping the static download links usable.</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>5. App Stores</h2>
+      <p>If you get a Harmony-NG app through an app store, the store provider processes install, crash, and feedback data under its own privacy policy. Crash logs or feedback you choose to submit through an app store are visible only to the project maintainers to fix bugs.</p>
+    </div>
+
+    <div class="faq" id="contact">
+      <h2>6. Children’s Privacy, Changes &amp; Contact</h2>
+      <p>Harmony-NG does not knowingly collect personal information from anyone, including children. Updates to this policy will be published on this page with the revision date updated above.</p>
+      <p>Questions about privacy or security can be posted in <a href="https://github.com/Harmony-NG/harmony-ng/discussions">Harmony-NG Discussions</a> or reported via <a href="https://github.com/Harmony-NG/harmony-ng/issues">GitHub Issues</a> (or <a href="https://github.com/Harmony-NG/harmony-ng/security">Security Advisories</a> for private vulnerability reports).</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>Harmony-NG is an open-source community project, not affiliated with Logitech.</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="../">Home</a>
+      <a href="../support/">Support</a>
+      <a href="https://github.com/Harmony-NG">GitHub Org</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
