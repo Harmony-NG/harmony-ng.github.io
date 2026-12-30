@@ -130,7 +130,11 @@
     document.querySelectorAll(`[data-${attr}-re]`).forEach((link) => {
       const re = new RegExp(link.getAttribute(`data-${attr}-re`), 'i');
       const asset = release.assets.find((a) => a.state === 'uploaded' && a.size > 0 && re.test(a.name));
-      if (!asset) return;
+      if (!asset) {
+        link.hidden = true;
+        return;
+      }
+      link.hidden = false;
       link.href = asset.browser_download_url;
       if (link.dataset.showSize === 'true') {
         const mib = (asset.size / 1048576).toFixed(1);
@@ -179,6 +183,9 @@
       if (stable) {
         document.querySelectorAll('[data-stable-version]').forEach((el) => {
           el.textContent = stable.tag_name;
+        });
+        document.querySelectorAll('[data-stable-notes]').forEach((el) => {
+          if (stable.html_url) el.href = stable.html_url;
         });
         applyAssets(stable, 'stable');
       }

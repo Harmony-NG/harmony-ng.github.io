@@ -52,6 +52,7 @@ code {
   padding: 2px 6px;
   border-radius: 6px;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
@@ -81,8 +82,9 @@ header {
 .brand:hover { text-decoration: none; }
 .brand-logo { height: 28px; width: auto; display: block; }
 .edition {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.35;
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 0.74rem;
@@ -284,8 +286,9 @@ section.tight-top { padding-top: 10px; }
 }
 
 .pill {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.35;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.76rem;
@@ -408,12 +411,13 @@ section.tight-top { padding-top: 10px; }
 .eco-strip p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* FAQ / Policy sections */
-.prose { display: grid; gap: 10px; max-width: 860px; margin: 0 auto; }
+.prose { display: grid; gap: 10px; max-width: 860px; margin: 0 auto; min-width: 0; }
 .faq {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 16px 20px;
+  min-width: 0;
 }
 .faq summary { cursor: pointer; font-weight: 650; font-size: 0.96rem; }
 .faq h2 { margin: 0 0 8px; font-size: 1.15rem; }
@@ -446,15 +450,22 @@ footer {
 }
 .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-@media (max-width: 900px) {
+@media (max-width: 920px) {
+  .hide-sm, .edition { display: none; }
   .showcase-grid, .platform-panel, .eco-strip { grid-template-columns: 1fr; }
   .eco-grid { grid-template-columns: repeat(2, 1fr); }
   .bento-7, .bento-5, .bento-6 { grid-column: span 12; }
   .resources { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  .hide-sm, .edition { display: none; }
   .brand-logo { height: 24px; }
   .eco-grid, .resources { grid-template-columns: 1fr; }
   .hero { padding-top: 38px; }
+}
+@media (max-width: 440px) {
+  .wrap { padding: 0 16px; }
+  .brand-logo { height: 22px; }
+  .topnav { gap: 12px; }
+  .topnav a { font-size: 0.84rem; }
+  .hide-xs { display: none; }
 }
