@@ -11,7 +11,7 @@ The site is tracked in [discussion #1269](https://github.com/Harmony-NG/harmony-
 | `index.html` | Landing page, official installer/firmware/app downloads, ecosystem overview, and docs links |
 | `privacy/index.html` | Privacy Policy covering the Hub, client apps, desktop installer, and website (`https://harmony-ng.dev/privacy/`) |
 | `support/index.html` | Support, install guides, FAQ, and issue trackers (`https://harmony-ng.dev/support/`) |
-| `site.css`, `site.js` | Light design system, accessible tabs, and semver-aware GitHub Releases resolver (`Harmony-NG/harmony-ng`) |
+| `site.css`, `site.js` | Light and dark design (follows the system setting), accessible tabs, and semver-aware GitHub Releases resolver (`Harmony-NG/harmony-ng`) |
 | `assets/` | Official Harmony-NG logo, tab/home-screen icons, `og-image.png`, and screenshots copied from `Harmony-NG/harmony-ng` |
 | `.nojekyll` | Disables Jekyll filtering on GitHub Pages |
 

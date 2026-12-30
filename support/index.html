@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>Support &amp; Troubleshooting · Harmony-NG</title>
   <link rel="canonical" href="https://harmony-ng.dev/support/">
   <meta property="og:type" content="website">
@@ -22,7 +22,10 @@
   <div class="wrap bar">
     <div class="brand-group">
       <a class="brand" href="../">
-        <img class="brand-logo" src="../assets/logo.png" alt="Harmony-NG" height="28">
+        <picture>
+          <source srcset="../assets/logo_dark.png" media="(prefers-color-scheme: dark)">
+          <img class="brand-logo" src="../assets/logo.png" alt="Harmony-NG" height="28">
+        </picture>
       </a>
       <span class="edition">Support</span>
     </div>

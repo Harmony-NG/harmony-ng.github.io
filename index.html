@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Harmony-NG: open-source, fully local firmware, installers, web console, plugins, and client apps for Logitech Harmony Hubs and remotes.">
   <title>Harmony-NG · Open, Local Control for Logitech Harmony</title>
   <link rel="canonical" href="https://harmony-ng.dev/">
@@ -23,7 +23,10 @@
   <div class="wrap bar">
     <div class="brand-group">
       <a class="brand" href="#top">
-        <img class="brand-logo" src="assets/logo.png" alt="Harmony-NG" height="28">
+        <picture>
+          <source srcset="assets/logo_dark.png" media="(prefers-color-scheme: dark)">
+          <img class="brand-logo" src="assets/logo.png" alt="Harmony-NG" height="28">
+        </picture>
       </a>
       <span class="edition">Official <span data-stable-version>v4.1.3</span></span>
     </div>
