@@ -420,6 +420,7 @@ section.tight-top { padding-top: 10px; }
   object-fit: cover;
   object-position: top center;
 }
+.bento-media.screens img { max-height: none; } /* a remote's whole screen */
 
 /* Smart Home grid */
 .eco-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
